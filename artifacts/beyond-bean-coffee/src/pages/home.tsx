@@ -8,6 +8,7 @@ import foodSpreadImage from "@assets/image_1782229046338.png";
 import mangoIceCreamImage from "@assets/image_1782228870413.png";
 import reviewImage from "@assets/image_1782228836112.png";
 import ratingImage from "@assets/image_1782228803990.png";
+import reviewImage2 from "@assets/download_1782230094442.png";
 
 const NAV_LINKS = ['Story', 'Menu', 'Atmosphere', 'Reviews', 'Visit'];
 
@@ -457,19 +458,35 @@ export default function Home() {
             ))}
           </div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="mt-8 rounded-2xl overflow-hidden"
-          >
-            <img
-              src={reviewImage}
-              alt="Customer review with food photos"
-              className="w-full max-h-72 object-cover object-top rounded-2xl"
-            />
-          </motion.div>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              className="rounded-2xl overflow-hidden"
+            >
+              <img
+                src={reviewImage}
+                alt="Customer review with food photos"
+                className="w-full h-72 object-cover object-top"
+              />
+            </motion.div>
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              custom={1}
+              className="rounded-2xl overflow-hidden"
+            >
+              <img
+                src={reviewImage2}
+                alt="Customer review by Sakshi Joshi with pizza photos"
+                className="w-full h-72 object-cover object-top"
+              />
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -542,11 +559,16 @@ export default function Home() {
             custom={1}
             className="flex flex-col gap-6"
           >
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden">
-              <img
-                src={counterImage}
-                alt="Beyond Bean Coffee interior"
-                className="w-full h-full object-cover"
+            <div className="rounded-2xl overflow-hidden shadow-lg" style={{ height: '340px' }}>
+              <iframe
+                title="Beyond Bean Coffee Location"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.023847!2d77.6072584!3d12.9725843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae167b33a1a8f7%3A0xf0b9e22f1af23ed4!2sBeyond%20Bean%20Coffee!5e0!3m2!1sen!2sin!4v1687000000000!5m2!1sen!2sin"
               />
             </div>
 
