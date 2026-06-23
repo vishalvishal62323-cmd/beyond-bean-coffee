@@ -8,8 +8,8 @@ import foodSpreadImage from "@assets/image_1782229046338.png";
 import mangoIceCreamImage from "@assets/image_1782228870413.png";
 
 // New assets
-import sonaliReviewImg from "@assets/image_1782234578379.png";
-import menuSpecialsImg from "@assets/image_1782234600506.png";
+import sonaliReviewImg from "@assets/image_1782234764268.png";
+import menuSpecialsImg from "@assets/image_1782234973468.png";
 import menuPage1Img from "@assets/image_1782233558189.png";
 import menuPage2Img from "@assets/image_1782233630334.png";
 import interiorBoothImg from "@assets/image_1782233673722.png";
