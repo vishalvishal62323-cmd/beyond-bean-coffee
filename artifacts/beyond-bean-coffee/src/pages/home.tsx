@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { MapPin, Clock, Phone, Star } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 import heroImage from "@assets/image_1782228501318.png";
 import counterImage from "@assets/image_1782228958663.png";
@@ -10,276 +9,590 @@ import mangoIceCreamImage from "@assets/image_1782228870413.png";
 import reviewImage from "@assets/image_1782228836112.png";
 import ratingImage from "@assets/image_1782228803990.png";
 
-const Section = ({ children, className = "" }: { children: React.ReactNode, className?: string }) => {
+const NAV_LINKS = ['Story', 'Menu', 'Atmosphere', 'Reviews', 'Visit'];
+
+const MENU_ITEMS = [
+  { category: 'Cold Brews', name: 'Caramel Iced Latte', desc: 'Cold brew, caramel drizzle, velvety milk foam', image: icedCoffeeImage },
+  { category: 'Kitchen', name: 'Beyond Nachos', desc: 'Loaded nachos, corn salsa, sour cream', image: mangoIceCreamImage },
+  { category: 'Kitchen', name: 'Lamb Burger', desc: 'House-spiced lamb, brioche bun, chipotle mayo', image: foodSpreadImage },
+  { category: 'Desserts', name: 'Mango Soft Serve', desc: 'Freshly churned real-fruit ice cream, daily', image: mangoIceCreamImage },
+];
+
+const REVIEWS = [
+  {
+    text: "Perfect place to sit and get work done, food is amazing, chill vibes.",
+    author: "A.",
+    rating: 5,
+  },
+  {
+    text: "Luvd the ambience — Ordered Caramel iced latte. Absolutely magical.",
+    author: "kk",
+    rating: 5,
+  },
+  {
+    text: "Good Coffee and Service and Vibrant and nice music atmosphere.",
+    author: "Local Guide",
+    rating: 5,
+  },
+];
+
+function StarRating({ count = 5 }: { count?: number }) {
   return (
-    <motion.section 
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className={`py-24 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto ${className}`}
-    >
-      {children}
-    </motion.section>
+    <div className="flex gap-0.5">
+      {Array.from({ length: count }).map((_, i) => (
+        <svg key={i} className="w-4 h-4 fill-[#5BA89A] text-[#5BA89A]" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+      ))}
+    </div>
   );
+}
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  show: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] },
+  }),
 };
 
 export default function Home() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 60);
+      setScrollY(window.scrollY);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const heroParallaxY = scrollY * 0.4;
-  const heroOpacity = Math.max(0, 1 - scrollY / (window.innerHeight * 0.5));
+  const heroY = scrollY * 0.35;
+  const heroOpacity = Math.max(0, 1 - scrollY / 600);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id.toLowerCase());
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    setMenuOpen(false);
+  };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col w-full overflow-hidden bg-background text-foreground">
-      {/* Hero Section */}
-      <section className="relative h-[90vh] md:h-screen w-full flex items-center justify-center overflow-hidden">
-        <div 
-          style={{ transform: `translateY(${heroParallaxY}px)`, opacity: heroOpacity }}
-          className="absolute inset-0 w-full h-full"
+    <div className="bg-[#FAF8F4] text-[#1C1712] min-h-screen font-sans">
+
+      {/* ── NAVBAR ── */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? 'bg-[#FAF8F4]/95 backdrop-blur-md shadow-[0_1px_0_0_rgba(0,0,0,0.08)]'
+            : 'bg-transparent'
+        }`}
+      >
+        <nav className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+          <span
+            className={`font-serif text-xl tracking-tight transition-colors duration-300 ${
+              scrolled ? 'text-[#1C1712]' : 'text-white'
+            }`}
+          >
+            Beyond Bean Coffee
+          </span>
+
+          <ul className="hidden md:flex items-center gap-8">
+            {NAV_LINKS.map((link) => (
+              <li key={link}>
+                <button
+                  onClick={() => scrollTo(link)}
+                  className={`text-sm tracking-wide transition-colors duration-300 cursor-pointer hover:opacity-60 ${
+                    scrolled ? 'text-[#1C1712]' : 'text-white'
+                  }`}
+                >
+                  {link}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="tel:06364645909"
+            className={`hidden md:inline-flex items-center gap-2 text-sm font-medium px-5 py-2 rounded-full border transition-all duration-300 ${
+              scrolled
+                ? 'border-[#1C1712] text-[#1C1712] hover:bg-[#1C1712] hover:text-white'
+                : 'border-white text-white hover:bg-white hover:text-[#1C1712]'
+            }`}
+          >
+            Reserve a Table
+          </a>
+
+          <button
+            className="md:hidden"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            <div className={`space-y-1.5 transition-colors ${scrolled ? 'text-[#1C1712]' : 'text-white'}`}>
+              <span className={`block h-0.5 w-6 bg-current transition-transform ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+              <span className={`block h-0.5 w-6 bg-current transition-opacity ${menuOpen ? 'opacity-0' : ''}`} />
+              <span className={`block h-0.5 w-6 bg-current transition-transform ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+            </div>
+          </button>
+        </nav>
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden bg-[#FAF8F4] border-t border-[#E8E0D4] overflow-hidden"
+            >
+              <ul className="px-6 py-4 space-y-4">
+                {NAV_LINKS.map((link) => (
+                  <li key={link}>
+                    <button
+                      onClick={() => scrollTo(link)}
+                      className="text-[#1C1712] text-base w-full text-left py-1 hover:opacity-60 transition-opacity"
+                    >
+                      {link}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* ── HERO ── */}
+      <section className="relative h-screen w-full overflow-hidden flex items-end">
+        <div
+          className="absolute inset-0"
+          style={{ transform: `translateY(${heroY}px)`, opacity: heroOpacity }}
         >
-          <img 
-            src={heroImage} 
-            alt="Beyond Bean Coffee glowing neon logo in the arched window" 
-            className="w-full h-full object-cover object-center"
+          <img
+            src={heroImage}
+            alt="Beyond Bean Coffee — glowing logo at night"
+            className="w-full h-full object-cover object-center scale-110"
           />
-          <div className="absolute inset-0 bg-black/40 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
         </div>
 
-        <div className="relative z-10 text-center px-4 flex flex-col items-center mt-20">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="mb-6 inline-flex items-center gap-2 bg-background/80 backdrop-blur-md px-4 py-2 rounded-full border border-white/10"
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-20 md:pb-28">
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={0}
+            className="text-[#5BA89A] text-sm font-medium tracking-[0.2em] uppercase mb-4"
           >
-            <Star className="w-4 h-4 text-primary fill-primary" />
-            <span className="text-sm font-medium tracking-wide">4.7 Stars on Google</span>
-          </motion.div>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-            className="text-5xl md:text-7xl lg:text-8xl text-white drop-shadow-lg max-w-4xl leading-tight"
-          >
-            Your amber room on Brigade Road.
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.6 }}
-            className="mt-6 text-xl text-white/90 max-w-xl font-light"
-          >
-            Unhurried, intimate, and a little bit special.
+            Brigade Road, Bengaluru
           </motion.p>
-        </div>
-      </section>
-
-      {/* Intro / Vibe */}
-      <Section className="text-center max-w-3xl">
-        <h2 className="text-3xl md:text-5xl text-foreground mb-8">Artisanal, but accessible.</h2>
-        <p className="text-lg text-muted-foreground leading-relaxed">
-          Step off the busy streets of Bangalore into a warm, woody enclave. Whether you're a creative professional looking for a spot to linger over lattes, or meeting friends for a hearty meal, Beyond Bean is designed to feel like it's yours. 
-        </p>
-      </Section>
-
-      {/* Interior Highlights */}
-      <section className="py-24 bg-card w-full">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 grid md:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={1}
+            className="font-serif text-white text-5xl md:text-7xl lg:text-8xl leading-[1.02] max-w-3xl mb-8"
           >
-            <div className="aspect-[4/5] rounded-2xl overflow-hidden relative shadow-xl">
-              <img src={counterImage} alt="Cafe counter with arched openings" className="w-full h-full object-cover" />
-            </div>
+            A café built for lingering.
+          </motion.h1>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={2}
+            className="flex flex-col sm:flex-row gap-4 items-start"
+          >
+            <button
+              onClick={() => scrollTo('Visit')}
+              className="px-8 py-3.5 bg-[#5BA89A] text-white rounded-full text-sm font-semibold tracking-wide hover:bg-[#4A9186] transition-colors"
+            >
+              Find Us
+            </button>
+            <button
+              onClick={() => scrollTo('Menu')}
+              className="px-8 py-3.5 border border-white/50 text-white rounded-full text-sm font-semibold tracking-wide hover:border-white hover:bg-white/10 transition-all"
+            >
+              Explore Menu
+            </button>
           </motion.div>
+
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex flex-col gap-6"
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={3}
+            className="mt-14 flex items-center gap-6 border-t border-white/20 pt-8"
           >
-            <h2 className="text-4xl md:text-5xl text-foreground">A space crafted for connection.</h2>
-            <p className="text-lg text-muted-foreground">
-              Soft lighting, warm wood furniture, and cane-back chairs. The aesthetic is elegant yet unpretentious—the perfect backdrop for deep conversations and quiet productivity.
+            <div>
+              <p className="text-white text-2xl font-serif">4.7</p>
+              <div className="mt-1"><StarRating /></div>
+            </div>
+            <div className="w-px h-10 bg-white/20" />
+            <p className="text-white/70 text-sm max-w-xs leading-relaxed">
+              184 Google reviews — "Perfect place to sit, get work done, food is amazing."
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-8 border-t border-border pt-8">
-              <div>
-                <h4 className="font-serif text-2xl text-primary mb-2">Wi-Fi</h4>
-                <p className="text-muted-foreground">Fast and free for working creatives.</p>
-              </div>
-              <div>
-                <h4 className="font-serif text-2xl text-primary mb-2">Ambience</h4>
-                <p className="text-muted-foreground">Vibrant but chill music vibes.</p>
-              </div>
+          </motion.div>
+        </div>
+
+        <div className="absolute bottom-8 right-10 z-10 hidden md:flex items-center gap-2 text-white/50 text-xs tracking-widest uppercase">
+          <span>Scroll</span>
+          <div className="w-8 h-px bg-white/30" />
+        </div>
+      </section>
+
+      {/* ── STORY ── */}
+      <section id="story" className="py-28 md:py-36">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-20 items-center">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+          >
+            <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-5">Our Story</p>
+            <h2 className="font-serif text-4xl md:text-5xl leading-[1.1] mb-7 text-[#1C1712]">
+              Artisanal, unhurried,<br />and a little bit special.
+            </h2>
+            <p className="text-[#6B5E4E] leading-8 mb-6 text-base">
+              Tucked inside The Monarch Hotel on Brigade Road, Beyond Bean Coffee was born from a simple belief — that a great cup of coffee and a beautifully crafted meal can anchor your whole day.
+            </p>
+            <p className="text-[#6B5E4E] leading-8 text-base">
+              Whether you're a creative pulling an afternoon shift, a couple looking for the right corner booth, or friends splitting a plate of nachos — there's a spot here with your name on it.
+            </p>
+            <div className="mt-12 grid grid-cols-3 gap-8 border-t border-[#E8E0D4] pt-10">
+              {[['8 am', 'Opens daily'], ['184', 'Google reviews'], ['₹200–400', 'Per person']].map(([val, label]) => (
+                <div key={label}>
+                  <p className="font-serif text-2xl text-[#1C1712] mb-1">{val}</p>
+                  <p className="text-xs text-[#9E8E7E] tracking-wide">{label}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            custom={1}
+            className="relative"
+          >
+            <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
+              <img
+                src={counterImage}
+                alt="Beyond Bean Coffee interior with arched windows"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-5 max-w-[200px]">
+              <StarRating />
+              <p className="mt-2 text-sm font-medium text-[#1C1712] leading-snug">"Chill vibes, amazing food."</p>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Menu / Food Spread */}
-      <Section>
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl mb-4">More than just coffee.</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            From our signature lamb burgers to rich, comforting pastas and grilled toast.
-          </p>
-        </div>
-        
-        <div className="grid md:grid-cols-12 gap-8 h-[600px]">
-          <motion.div 
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.4 }}
-            className="md:col-span-7 rounded-2xl overflow-hidden shadow-lg relative group cursor-pointer"
-          >
-            <img src={foodSpreadImage} alt="Delicious food spread including burgers and pasta" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="absolute bottom-8 left-8 right-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-4 group-hover:translate-y-0">
-              <h3 className="text-2xl font-serif mb-2">The Perfect Spread</h3>
-              <p className="font-light">Lamb burgers, pasta, and cheese chili toast.</p>
+      {/* ── MENU ── */}
+      <section id="menu" className="py-24 bg-[#1C1712]">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
+            <div>
+              <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-4">What We Make</p>
+              <h2 className="font-serif text-4xl md:text-5xl text-white leading-tight">
+                Good food. Honest coffee.
+              </h2>
             </div>
-          </motion.div>
-          <motion.div 
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.4 }}
-            className="md:col-span-5 rounded-2xl overflow-hidden shadow-lg relative group cursor-pointer"
-          >
-            <img src={icedCoffeeImage} alt="Signature iced coffee with sprinkles" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="absolute bottom-8 left-8 right-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-4 group-hover:translate-y-0">
-              <h3 className="text-2xl font-serif mb-2">Signature Sips</h3>
-              <p className="font-light">Caramel iced lattes and rich hot chocolate.</p>
-            </div>
-          </motion.div>
-        </div>
-      </Section>
-
-      {/* The Wow Item */}
-      <section className="bg-secondary text-secondary-foreground py-24 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 grid md:grid-cols-2 gap-16 items-center">
-          <div className="order-2 md:order-1 flex flex-col gap-6 z-10">
-            <div className="inline-block px-3 py-1 bg-primary/20 text-primary-foreground border border-primary/30 rounded-full w-max text-sm font-medium mb-2">
-              Must Try
-            </div>
-            <h2 className="text-4xl md:text-6xl text-white leading-tight">Freshly Churned Mango.</h2>
-            <p className="text-xl text-white/80 font-light">
-              Real-fruit soft serve ice cream, paired perfectly with our famous Beyond Nachos. The sweet and savory combo you didn't know you needed.
+            <p className="text-white/50 text-sm max-w-xs leading-relaxed">
+              From real-fruit ice cream to lamb burgers and filter coffee — every item is crafted with care.
             </p>
           </div>
-          <div className="order-1 md:order-2 z-10">
-            <motion.div 
-              initial={{ rotate: 5, scale: 0.9, opacity: 0 }}
-              whileInView={{ rotate: -2, scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, type: "spring" }}
-              className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10"
-            >
-              <img src={mangoIceCreamImage} alt="Mango soft serve and nachos" className="w-full h-auto object-cover" />
-            </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 rounded-2xl overflow-hidden">
+            {[
+              { label: 'Beverages', items: ['Filter Coffee', 'Cold Coffee', 'Caramel Iced Latte', 'Hazelnut Latte', 'Hot Chocolate'] },
+              { label: 'Starters', items: ['Beyond Nachos', 'Cheese Chili Toast', 'Garlic Bread'] },
+              { label: 'Mains', items: ['Pasta (Rose / Arrabiata)', 'Lamb Burger', 'Veg Burger', 'Pizza'] },
+              { label: 'Desserts', items: ['Real-Fruit Soft Serve', 'Mango Ice Cream', 'Real Fruit Ice Cream'] },
+            ].map((cat, i) => (
+              <motion.div
+                key={cat.label}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                custom={i * 0.1}
+                className="bg-[#231F19] p-8 md:p-10"
+              >
+                <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-5">{cat.label}</p>
+                <ul className="space-y-3">
+                  {cat.items.map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-white/80 text-base">
+                      <span className="w-1 h-1 rounded-full bg-[#5BA89A] shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Social Proof */}
-      <Section>
-        <div className="flex flex-col items-center mb-16 text-center">
-          <img src={ratingImage} alt="4.7 star rating on Google" className="h-16 object-contain mb-6" />
-          <h2 className="text-3xl md:text-4xl text-foreground">Loved by Bangalore.</h2>
-        </div>
-        
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              text: "Perfect place to sit and get work done, food is amazing chill vibes.",
-              author: "Google Reviewer"
-            },
-            {
-              image: reviewImage,
-              alt: "Review with food photos by Sakshi Joshi"
-            },
-            {
-              text: "Luvd the ambience, Ordered Caramel iced latte. Good Coffee and Service and Vibrant and nice music atmosphere.",
-              author: "Google Reviewer"
-            }
-          ].map((item, i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.2 }}
-              className="bg-card p-8 rounded-2xl border border-border shadow-sm flex flex-col justify-center min-h-[250px]"
-            >
-              {item.image ? (
-                <img src={item.image} alt={item.alt} className="w-full h-full object-cover rounded-lg" />
-              ) : (
-                <>
-                  <Star className="w-8 h-8 text-primary fill-primary mb-6" />
-                  <p className="text-lg font-serif italic text-foreground mb-4">"{item.text}"</p>
-                  <p className="text-sm font-bold text-muted-foreground tracking-widest uppercase mt-auto">{item.author}</p>
-                </>
-              )}
-            </motion.div>
-          ))}
-        </div>
-      </Section>
+      {/* ── ATMOSPHERE ── */}
+      <section id="atmosphere" className="py-28 md:py-36">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <div className="text-center mb-20">
+            <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-4">The Space</p>
+            <h2 className="font-serif text-4xl md:text-6xl text-[#1C1712] leading-tight max-w-2xl mx-auto">
+              Every corner deserves a good photograph.
+            </h2>
+          </div>
 
-      {/* Footer / Visit Us */}
-      <footer className="bg-foreground text-background py-24">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 grid md:grid-cols-2 gap-16">
-          <div>
-            <h2 className="text-4xl font-serif mb-8 text-primary-foreground">Beyond Bean Coffee</h2>
-            <div className="space-y-6 text-background/80">
-              <div className="flex items-start gap-4">
-                <MapPin className="w-6 h-6 text-primary shrink-0 mt-1" />
-                <p className="text-lg">
-                  The Monarch Hotel, 54, Brigade Rd,<br />
-                  Shantha Nagar, Ashok Nagar,<br />
-                  Bengaluru, Karnataka 560001
+          <div className="grid grid-cols-12 grid-rows-2 gap-4 h-[70vh] min-h-[500px]">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              className="col-span-12 md:col-span-7 row-span-2 rounded-2xl overflow-hidden group"
+            >
+              <img
+                src={foodSpreadImage}
+                alt="Food spread at Beyond Bean Coffee"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </motion.div>
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              custom={1}
+              className="col-span-12 md:col-span-5 row-span-1 rounded-2xl overflow-hidden group"
+            >
+              <img
+                src={icedCoffeeImage}
+                alt="Signature iced coffee"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </motion.div>
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              custom={2}
+              className="col-span-12 md:col-span-5 row-span-1 rounded-2xl overflow-hidden group"
+            >
+              <img
+                src={mangoIceCreamImage}
+                alt="Mango soft serve ice cream"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+            </motion.div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 mt-16">
+            {[
+              { title: 'Dine-in & Takeaway', desc: 'Stay as long as you like. Or grab it and go.' },
+              { title: 'Work-friendly', desc: 'Fast Wi-Fi, ample sockets, and great coffee to fuel deep work.' },
+              { title: 'Live Music Vibes', desc: 'Curated ambient and pop playlists for the right mood, always.' },
+            ].map((f, i) => (
+              <motion.div
+                key={f.title}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                custom={i * 0.1}
+                className="border-t border-[#E8E0D4] pt-6"
+              >
+                <h3 className="font-serif text-xl text-[#1C1712] mb-2">{f.title}</h3>
+                <p className="text-[#6B5E4E] text-sm leading-relaxed">{f.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── REVIEWS ── */}
+      <section id="reviews" className="py-24 bg-[#F2EDE5]">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
+            <div>
+              <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-4">Guest Reviews</p>
+              <h2 className="font-serif text-4xl md:text-5xl text-[#1C1712]">Loved by Bangalore.</h2>
+            </div>
+            <div className="flex items-center gap-4">
+              <div>
+                <p className="font-serif text-5xl text-[#1C1712]">4.7</p>
+                <StarRating />
+                <p className="text-xs text-[#9E8E7E] mt-1">184 Google reviews</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {REVIEWS.map((r, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                custom={i * 0.15}
+                className="bg-white rounded-2xl p-8 shadow-sm"
+              >
+                <StarRating count={r.rating} />
+                <blockquote className="mt-4 font-serif text-lg text-[#1C1712] leading-relaxed">
+                  "{r.text}"
+                </blockquote>
+                <p className="mt-5 text-xs text-[#9E8E7E] tracking-widest uppercase font-medium">
+                  — {r.author}, Google
                 </p>
-              </div>
-              <div className="flex items-center gap-4">
-                <Phone className="w-6 h-6 text-primary shrink-0" />
-                <p className="text-lg">063646 45909</p>
-              </div>
-              <div className="flex items-start gap-4">
-                <Clock className="w-6 h-6 text-primary shrink-0 mt-1" />
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="mt-8 rounded-2xl overflow-hidden"
+          >
+            <img
+              src={reviewImage}
+              alt="Customer review with food photos"
+              className="w-full max-h-72 object-cover object-top rounded-2xl"
+            />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── VISIT ── */}
+      <section id="visit" className="py-28 md:py-36">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-20 items-start">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+          >
+            <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-5">Plan Your Visit</p>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#1C1712] leading-tight mb-12">
+              We're open late,<br />seven days a week.
+            </h2>
+
+            <div className="space-y-6">
+              <div className="flex gap-5 border-t border-[#E8E0D4] pt-6">
+                <div className="w-5 h-5 mt-0.5 shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-[#5BA89A]">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                </div>
                 <div>
-                  <p className="text-lg">Mon–Fri: 8 am – 11:30 pm</p>
-                  <p className="text-lg">Sat–Sun: 8 am – 12:30 am</p>
+                  <p className="text-xs text-[#9E8E7E] uppercase tracking-wide mb-1">Address</p>
+                  <p className="text-[#1C1712] leading-relaxed">
+                    The Monarch Hotel, 54, Brigade Rd<br />
+                    Shantha Nagar, Ashok Nagar<br />
+                    Bengaluru, Karnataka 560001
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-5 border-t border-[#E8E0D4] pt-6">
+                <div className="w-5 h-5 mt-0.5 shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-[#5BA89A]">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-xs text-[#9E8E7E] uppercase tracking-wide mb-1">Hours</p>
+                  <div className="text-[#1C1712] space-y-1">
+                    <p>Mon – Fri &nbsp;&nbsp; 8:00 am – 11:30 pm</p>
+                    <p>Sat – Sun &nbsp; 8:00 am – 12:30 am</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex gap-5 border-t border-[#E8E0D4] pt-6">
+                <div className="w-5 h-5 mt-0.5 shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-[#5BA89A]">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-xs text-[#9E8E7E] uppercase tracking-wide mb-1">Reservations</p>
+                  <a href="tel:06364645909" className="text-[#1C1712] hover:text-[#5BA89A] transition-colors">063646 45909</a>
                 </div>
               </div>
             </div>
-            
-            <div className="mt-12 pt-12 border-t border-white/10 flex items-center justify-between">
-              <p className="text-sm text-background/50">Dine-in & Takeaway • ₹200–400 for one</p>
+          </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            custom={1}
+            className="flex flex-col gap-6"
+          >
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden">
+              <img
+                src={counterImage}
+                alt="Beyond Bean Coffee interior"
+                className="w-full h-full object-cover"
+              />
             </div>
-          </div>
-          
-          <div className="bg-white/5 rounded-3xl p-8 md:p-12 flex flex-col justify-center text-center">
-            <h3 className="text-2xl font-serif mb-4">Come visit us today.</h3>
-            <p className="text-background/70 mb-8">
-              Whether you need a quiet corner to focus or a vibrant table to share, we have a spot waiting for you.
-            </p>
-            <a 
-              href="https://maps.google.com/?q=Beyond+Bean+Coffee+Brigade+Road" 
-              target="_blank" 
+
+            <a
+              href="https://maps.google.com/?q=Beyond+Bean+Coffee+Brigade+Road+Bengaluru"
+              target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground rounded-full font-bold tracking-wide hover:bg-primary/90 transition-colors"
+              className="flex items-center justify-center gap-3 w-full py-4 bg-[#1C1712] text-white rounded-full text-sm font-semibold tracking-wide hover:bg-[#2E2820] transition-colors"
             >
-              Get Directions
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              Get Directions on Google Maps
             </a>
+            <a
+              href="tel:06364645909"
+              className="flex items-center justify-center gap-3 w-full py-4 border border-[#E8E0D4] text-[#1C1712] rounded-full text-sm font-semibold tracking-wide hover:border-[#1C1712] transition-colors"
+            >
+              Call 063646 45909
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── FOOTER ── */}
+      <footer className="bg-[#1C1712] text-white py-16">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+          <div>
+            <p className="font-serif text-2xl mb-2">Beyond Bean Coffee</p>
+            <p className="text-white/40 text-sm">The Monarch Hotel, Brigade Rd, Bengaluru</p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-6 sm:items-center text-white/50 text-sm">
+            {NAV_LINKS.map((link) => (
+              <button
+                key={link}
+                onClick={() => scrollTo(link)}
+                className="hover:text-white transition-colors text-left"
+              >
+                {link}
+              </button>
+            ))}
+          </div>
+          <div className="text-white/30 text-xs">
+            <p>Dine-in &amp; Takeaway</p>
+            <p className="mt-1">&#169; {new Date().getFullYear()} Beyond Bean Coffee</p>
           </div>
         </div>
       </footer>
