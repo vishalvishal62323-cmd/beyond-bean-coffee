@@ -489,8 +489,8 @@ export default function Home() {
 
           {/* Review photo */}
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
-            className="rounded-2xl overflow-hidden">
-            <img src={sonaliReviewImg} alt="Sonali Dmello 5-star review" className="w-full object-contain bg-white p-4 rounded-2xl" />
+            className="max-w-md mx-auto">
+            <img src={sonaliReviewImg} alt="Sonali Dmello 5-star review" className="w-full h-auto bg-white p-4 rounded-2xl shadow-sm" />
           </motion.div>
         </div>
       </section>
