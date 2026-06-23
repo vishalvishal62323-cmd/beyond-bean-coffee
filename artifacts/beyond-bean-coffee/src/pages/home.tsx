@@ -1,23 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// Original assets
 import heroImage from "@assets/image_1782228501318.png";
-import counterImage from "@assets/image_1782228958663.png";
 import icedCoffeeImage from "@assets/image_1782229011562.png";
 import foodSpreadImage from "@assets/image_1782229046338.png";
 import mangoIceCreamImage from "@assets/image_1782228870413.png";
 import reviewImage from "@assets/image_1782228836112.png";
-import ratingImage from "@assets/image_1782228803990.png";
 import reviewImage2 from "@assets/download_1782230094442.png";
 
-const NAV_LINKS = ['Story', 'Menu', 'Atmosphere', 'Reviews', 'Visit'];
+// New assets
+import sonaliReviewImg from "@assets/image_1782233075020.png";
+import menuSpecialsImg from "@assets/image_1782233509071.png";
+import menuPage1Img from "@assets/image_1782233558189.png";
+import menuPage2Img from "@assets/image_1782233630334.png";
+import interiorBoothImg from "@assets/image_1782233673722.png";
+import interiorArchImg from "@assets/image_1782233700018.png";
+import exteriorImg from "@assets/image_1782233717286.png";
+import counterBarImg from "@assets/image_1782233748894.png";
+import burgerImg from "@assets/image_1782233798290.png";
+import pizzaImg from "@assets/image_1782233810248.png";
 
-const MENU_ITEMS = [
-  { category: 'Cold Brews', name: 'Caramel Iced Latte', desc: 'Cold brew, caramel drizzle, velvety milk foam', image: icedCoffeeImage },
-  { category: 'Kitchen', name: 'Beyond Nachos', desc: 'Loaded nachos, corn salsa, sour cream', image: mangoIceCreamImage },
-  { category: 'Kitchen', name: 'Lamb Burger', desc: 'House-spiced lamb, brioche bun, chipotle mayo', image: foodSpreadImage },
-  { category: 'Desserts', name: 'Mango Soft Serve', desc: 'Freshly churned real-fruit ice cream, daily', image: mangoIceCreamImage },
-];
+const NAV_LINKS = ['Story', 'Menu', 'Atmosphere', 'Reviews', 'Visit'];
 
 const REVIEWS = [
   {
@@ -34,6 +38,12 @@ const REVIEWS = [
     text: "Good Coffee and Service and Vibrant and nice music atmosphere.",
     author: "Local Guide",
     rating: 5,
+  },
+  {
+    text: "Freshly churned Mango ice cream was sooo delicious that I'll definitely keep coming back for more. The Beyond Nachos was also good. The ambiance was warm and inviting.",
+    author: "Sonali Dmello",
+    rating: 5,
+    detail: "Food: 5 · Service: 5 · Atmosphere: 5",
   },
 ];
 
@@ -62,6 +72,7 @@ export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
+  const [activeMenuTab, setActiveMenuTab] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
@@ -81,6 +92,12 @@ export default function Home() {
     setMenuOpen(false);
   };
 
+  const menuTabs = [
+    { label: 'Specials', img: menuSpecialsImg },
+    { label: 'Full Menu', img: menuPage1Img },
+    { label: 'Food Menu', img: menuPage2Img },
+  ];
+
   return (
     <div className="bg-[#FAF8F4] text-[#1C1712] min-h-screen font-sans">
 
@@ -93,11 +110,7 @@ export default function Home() {
         }`}
       >
         <nav className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
-          <span
-            className={`font-serif text-xl tracking-tight transition-colors duration-300 ${
-              scrolled ? 'text-[#1C1712]' : 'text-white'
-            }`}
-          >
+          <span className={`font-serif text-xl tracking-tight transition-colors duration-300 ${scrolled ? 'text-[#1C1712]' : 'text-white'}`}>
             Beyond Bean Coffee
           </span>
 
@@ -106,9 +119,7 @@ export default function Home() {
               <li key={link}>
                 <button
                   onClick={() => scrollTo(link)}
-                  className={`text-sm tracking-wide transition-colors duration-300 cursor-pointer hover:opacity-60 ${
-                    scrolled ? 'text-[#1C1712]' : 'text-white'
-                  }`}
+                  className={`text-sm tracking-wide transition-colors duration-300 cursor-pointer hover:opacity-60 ${scrolled ? 'text-[#1C1712]' : 'text-white'}`}
                 >
                   {link}
                 </button>
@@ -127,11 +138,7 @@ export default function Home() {
             Reserve a Table
           </a>
 
-          <button
-            className="md:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
+          <button className="md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
             <div className={`space-y-1.5 transition-colors ${scrolled ? 'text-[#1C1712]' : 'text-white'}`}>
               <span className={`block h-0.5 w-6 bg-current transition-transform ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
               <span className={`block h-0.5 w-6 bg-current transition-opacity ${menuOpen ? 'opacity-0' : ''}`} />
@@ -152,10 +159,7 @@ export default function Home() {
               <ul className="px-6 py-4 space-y-4">
                 {NAV_LINKS.map((link) => (
                   <li key={link}>
-                    <button
-                      onClick={() => scrollTo(link)}
-                      className="text-[#1C1712] text-base w-full text-left py-1 hover:opacity-60 transition-opacity"
-                    >
+                    <button onClick={() => scrollTo(link)} className="text-[#1C1712] text-base w-full text-left py-1 hover:opacity-60 transition-opacity">
                       {link}
                     </button>
                   </li>
@@ -172,61 +176,30 @@ export default function Home() {
           className="absolute inset-0"
           style={{ transform: `translateY(${heroY}px)`, opacity: heroOpacity }}
         >
-          <img
-            src={heroImage}
-            alt="Beyond Bean Coffee — glowing logo at night"
-            className="w-full h-full object-cover object-center scale-110"
-          />
+          <img src={heroImage} alt="Beyond Bean Coffee glowing logo at night" className="w-full h-full object-cover object-center scale-110" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
         </div>
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-20 md:pb-28">
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={0}
-            className="text-[#5BA89A] text-sm font-medium tracking-[0.2em] uppercase mb-4"
-          >
+          <motion.p variants={fadeUp} initial="hidden" animate="show" custom={0}
+            className="text-[#5BA89A] text-sm font-medium tracking-[0.2em] uppercase mb-4">
             Brigade Road, Bengaluru
           </motion.p>
-          <motion.h1
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={1}
-            className="font-serif text-white text-5xl md:text-7xl lg:text-8xl leading-[1.02] max-w-3xl mb-8"
-          >
+          <motion.h1 variants={fadeUp} initial="hidden" animate="show" custom={1}
+            className="font-serif text-white text-5xl md:text-7xl lg:text-8xl leading-[1.02] max-w-3xl mb-8">
             A café built for lingering.
           </motion.h1>
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={2}
-            className="flex flex-col sm:flex-row gap-4 items-start"
-          >
-            <button
-              onClick={() => scrollTo('Visit')}
-              className="px-8 py-3.5 bg-[#5BA89A] text-white rounded-full text-sm font-semibold tracking-wide hover:bg-[#4A9186] transition-colors"
-            >
+          <motion.div variants={fadeUp} initial="hidden" animate="show" custom={2} className="flex flex-col sm:flex-row gap-4 items-start">
+            <button onClick={() => scrollTo('Visit')} className="px-8 py-3.5 bg-[#5BA89A] text-white rounded-full text-sm font-semibold tracking-wide hover:bg-[#4A9186] transition-colors">
               Find Us
             </button>
-            <button
-              onClick={() => scrollTo('Menu')}
-              className="px-8 py-3.5 border border-white/50 text-white rounded-full text-sm font-semibold tracking-wide hover:border-white hover:bg-white/10 transition-all"
-            >
+            <button onClick={() => scrollTo('Menu')} className="px-8 py-3.5 border border-white/50 text-white rounded-full text-sm font-semibold tracking-wide hover:border-white hover:bg-white/10 transition-all">
               Explore Menu
             </button>
           </motion.div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={3}
-            className="mt-14 flex items-center gap-6 border-t border-white/20 pt-8"
-          >
+          <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3}
+            className="mt-14 flex items-center gap-6 border-t border-white/20 pt-8">
             <div>
               <p className="text-white text-2xl font-serif">4.7</p>
               <div className="mt-1"><StarRating /></div>
@@ -247,12 +220,7 @@ export default function Home() {
       {/* ── STORY ── */}
       <section id="story" className="py-28 md:py-36">
         <div className="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-20 items-center">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-          >
+          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
             <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-5">Our Story</p>
             <h2 className="font-serif text-4xl md:text-5xl leading-[1.1] mb-7 text-[#1C1712]">
               Artisanal, unhurried,<br />and a little bit special.
@@ -273,20 +241,9 @@ export default function Home() {
             </div>
           </motion.div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            custom={1}
-            className="relative"
-          >
+          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1} className="relative">
             <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
-              <img
-                src={counterImage}
-                alt="Beyond Bean Coffee interior with arched windows"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              />
+              <img src={exteriorImg} alt="Beyond Bean Coffee storefront on Brigade Road" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
             </div>
             <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-5 max-w-[200px]">
               <StarRating />
@@ -302,21 +259,52 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
             <div>
               <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-4">What We Make</p>
-              <h2 className="font-serif text-4xl md:text-5xl text-white leading-tight">
-                Good food. Honest coffee.
-              </h2>
+              <h2 className="font-serif text-4xl md:text-5xl text-white leading-tight">Good food. Honest coffee.</h2>
             </div>
             <p className="text-white/50 text-sm max-w-xs leading-relaxed">
               From real-fruit ice cream to lamb burgers and filter coffee — every item is crafted with care.
             </p>
           </div>
 
+          {/* Menu card tabs */}
+          <div className="flex gap-3 mb-6">
+            {menuTabs.map((tab, i) => (
+              <button
+                key={tab.label}
+                onClick={() => setActiveMenuTab(i)}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
+                  activeMenuTab === i
+                    ? 'bg-[#5BA89A] text-white'
+                    : 'border border-white/20 text-white/60 hover:border-white/50 hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <motion.div
+            key={activeMenuTab}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="rounded-2xl overflow-hidden mb-12"
+          >
+            <img
+              src={menuTabs[activeMenuTab].img}
+              alt={`${menuTabs[activeMenuTab].label} menu`}
+              className="w-full object-contain max-h-[600px] bg-white"
+              style={{ objectPosition: 'top' }}
+            />
+          </motion.div>
+
+          {/* Category quick-list */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 rounded-2xl overflow-hidden">
             {[
-              { label: 'Beverages', items: ['Filter Coffee', 'Cold Coffee', 'Caramel Iced Latte', 'Hazelnut Latte', 'Hot Chocolate'] },
-              { label: 'Starters', items: ['Beyond Nachos', 'Cheese Chili Toast', 'Garlic Bread'] },
-              { label: 'Mains', items: ['Pasta (Rose / Arrabiata)', 'Lamb Burger', 'Veg Burger', 'Pizza'] },
-              { label: 'Desserts', items: ['Real-Fruit Soft Serve', 'Mango Ice Cream', 'Real Fruit Ice Cream'] },
+              { label: 'Beverages', items: ['Filter Coffee', 'Cold Coffee', 'Caramel Iced Latte', 'Hazelnut Latte', 'Hot Chocolate', 'Matcha Latte'] },
+              { label: 'Starters', items: ['Beyond Nachos', 'Cheese Chili Toast', 'Garlic Bread', 'Salads'] },
+              { label: 'Mains', items: ['Pasta (Rose / Arrabiata)', 'Lamb Burger', 'Veg Burger', 'Margherita Pizza', 'Paneer Pizza'] },
+              { label: 'Desserts', items: ['Real-Fruit Soft Serve', 'Freshly Churned Mango Ice Cream', 'Real Fruit Ice Cream'] },
             ].map((cat, i) => (
               <motion.div
                 key={cat.label}
@@ -342,6 +330,65 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── FOOD HIGHLIGHTS ── */}
+      <section className="py-24 bg-[#F2EDE5]">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <div className="text-center mb-16">
+            <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-4">From The Kitchen</p>
+            <h2 className="font-serif text-4xl md:text-5xl text-[#1C1712]">Every plate, a reason to return.</h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { img: burgerImg, label: 'Lamb Burger' },
+              { img: pizzaImg, label: 'Paneer Pizza' },
+              { img: foodSpreadImage, label: 'The Spread' },
+              { img: mangoIceCreamImage, label: 'Mango Soft Serve' },
+            ].map(({ img, label }, i) => (
+              <motion.div
+                key={label}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true }}
+                custom={i * 0.1}
+                className="group relative rounded-2xl overflow-hidden aspect-square"
+              >
+                <img src={img} alt={label} className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <p className="absolute bottom-4 left-4 text-white text-sm font-medium">{label}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              className="group relative rounded-2xl overflow-hidden h-64"
+            >
+              <img src={icedCoffeeImage} alt="Signature Iced Coffee" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <p className="absolute bottom-4 left-4 text-white text-sm font-medium">Signature Iced Coffee</p>
+            </motion.div>
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              custom={1}
+              className="group relative rounded-2xl overflow-hidden h-64"
+            >
+              <img src={foodSpreadImage} alt="Full Food Spread" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <p className="absolute bottom-4 left-4 text-white text-sm font-medium">The Full Spread</p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* ── ATMOSPHERE ── */}
       <section id="atmosphere" className="py-28 md:py-36">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
@@ -352,47 +399,30 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-12 grid-rows-2 gap-4 h-[70vh] min-h-[500px]">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              className="col-span-12 md:col-span-7 row-span-2 rounded-2xl overflow-hidden group"
-            >
-              <img
-                src={foodSpreadImage}
-                alt="Food spread at Beyond Bean Coffee"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
+          {/* Masonry-style gallery with 6 interior shots */}
+          <div className="grid grid-cols-12 gap-4">
+            {/* Row 1 */}
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
+              className="col-span-12 md:col-span-8 h-80 rounded-2xl overflow-hidden group">
+              <img src={interiorArchImg} alt="Arched windows with tropical view" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </motion.div>
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              custom={1}
-              className="col-span-12 md:col-span-5 row-span-1 rounded-2xl overflow-hidden group"
-            >
-              <img
-                src={icedCoffeeImage}
-                alt="Signature iced coffee"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1}
+              className="col-span-12 md:col-span-4 h-80 rounded-2xl overflow-hidden group">
+              <img src={counterBarImg} alt="Coffee bar and display counter" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </motion.div>
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              custom={2}
-              className="col-span-12 md:col-span-5 row-span-1 rounded-2xl overflow-hidden group"
-            >
-              <img
-                src={mangoIceCreamImage}
-                alt="Mango soft serve ice cream"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
+
+            {/* Row 2 */}
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={0.1}
+              className="col-span-12 md:col-span-4 h-80 rounded-2xl overflow-hidden group">
+              <img src={interiorBoothImg} alt="Booth seating with pizza and coffee" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            </motion.div>
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={0.2}
+              className="col-span-12 md:col-span-4 h-80 rounded-2xl overflow-hidden group">
+              <img src={exteriorImg} alt="Beyond Bean Coffee storefront" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+            </motion.div>
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={0.3}
+              className="col-span-12 md:col-span-4 h-80 rounded-2xl overflow-hidden group">
+              <img src={mangoIceCreamImage} alt="Mango soft serve and nachos" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </motion.div>
           </div>
 
@@ -427,16 +457,14 @@ export default function Home() {
               <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-4">Guest Reviews</p>
               <h2 className="font-serif text-4xl md:text-5xl text-[#1C1712]">Loved by Bangalore.</h2>
             </div>
-            <div className="flex items-center gap-4">
-              <div>
-                <p className="font-serif text-5xl text-[#1C1712]">4.7</p>
-                <StarRating />
-                <p className="text-xs text-[#9E8E7E] mt-1">184 Google reviews</p>
-              </div>
+            <div>
+              <p className="font-serif text-5xl text-[#1C1712]">4.7</p>
+              <StarRating />
+              <p className="text-xs text-[#9E8E7E] mt-1">184 Google reviews</p>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {REVIEWS.map((r, i) => (
               <motion.div
                 key={i}
@@ -444,47 +472,36 @@ export default function Home() {
                 initial="hidden"
                 whileInView="show"
                 viewport={{ once: true }}
-                custom={i * 0.15}
-                className="bg-white rounded-2xl p-8 shadow-sm"
+                custom={i * 0.12}
+                className="bg-white rounded-2xl p-7 shadow-sm flex flex-col"
               >
                 <StarRating count={r.rating} />
-                <blockquote className="mt-4 font-serif text-lg text-[#1C1712] leading-relaxed">
+                <blockquote className="mt-4 font-serif text-base text-[#1C1712] leading-relaxed flex-1">
                   "{r.text}"
                 </blockquote>
-                <p className="mt-5 text-xs text-[#9E8E7E] tracking-widest uppercase font-medium">
+                {'detail' in r && r.detail && (
+                  <p className="mt-3 text-xs text-[#5BA89A]">{r.detail}</p>
+                )}
+                <p className="mt-4 text-xs text-[#9E8E7E] tracking-widest uppercase font-medium">
                   — {r.author}, Google
                 </p>
               </motion.div>
             ))}
           </div>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              className="rounded-2xl overflow-hidden"
-            >
-              <img
-                src={reviewImage}
-                alt="Customer review with food photos"
-                className="w-full h-72 object-cover object-top"
-              />
+          {/* Review photo strips */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
+              className="rounded-2xl overflow-hidden">
+              <img src={reviewImage} alt="Customer review with food photos" className="w-full h-64 object-cover object-top" />
             </motion.div>
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              custom={1}
-              className="rounded-2xl overflow-hidden"
-            >
-              <img
-                src={reviewImage2}
-                alt="Customer review by Sakshi Joshi with pizza photos"
-                className="w-full h-72 object-cover object-top"
-              />
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1}
+              className="rounded-2xl overflow-hidden">
+              <img src={reviewImage2} alt="Customer review by Sakshi Joshi" className="w-full h-64 object-cover object-top" />
+            </motion.div>
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={2}
+              className="rounded-2xl overflow-hidden">
+              <img src={sonaliReviewImg} alt="Sonali Dmello review" className="w-full h-64 object-cover object-top" />
             </motion.div>
           </div>
         </div>
@@ -493,12 +510,7 @@ export default function Home() {
       {/* ── VISIT ── */}
       <section id="visit" className="py-28 md:py-36">
         <div className="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-20 items-start">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-          >
+          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
             <p className="text-[#5BA89A] text-xs font-medium tracking-[0.2em] uppercase mb-5">Plan Your Visit</p>
             <h2 className="font-serif text-4xl md:text-5xl text-[#1C1712] leading-tight mb-12">
               We're open late,<br />seven days a week.
@@ -551,15 +563,8 @@ export default function Home() {
             </div>
           </motion.div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            custom={1}
-            className="flex flex-col gap-6"
-          >
-            <div className="rounded-2xl overflow-hidden shadow-lg" style={{ height: '340px' }}>
+          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1} className="flex flex-col gap-5">
+            <div className="rounded-2xl overflow-hidden shadow-lg" style={{ height: '360px' }}>
               <iframe
                 title="Beyond Bean Coffee Location"
                 width="100%"
@@ -603,11 +608,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col sm:flex-row gap-6 sm:items-center text-white/50 text-sm">
             {NAV_LINKS.map((link) => (
-              <button
-                key={link}
-                onClick={() => scrollTo(link)}
-                className="hover:text-white transition-colors text-left"
-              >
+              <button key={link} onClick={() => scrollTo(link)} className="hover:text-white transition-colors text-left">
                 {link}
               </button>
             ))}
