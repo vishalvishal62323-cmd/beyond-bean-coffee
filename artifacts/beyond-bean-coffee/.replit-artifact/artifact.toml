@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Beyond Bean Coffee"
+version = "1.0.0"
+id = "artifacts/beyond-bean-coffee"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19071
+
+[services.development]
+run = "pnpm --filter @workspace/beyond-bean-coffee run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/beyond-bean-coffee", "run", "build" ]
+publicDir = "artifacts/beyond-bean-coffee/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19071"
+BASE_PATH = "/"
