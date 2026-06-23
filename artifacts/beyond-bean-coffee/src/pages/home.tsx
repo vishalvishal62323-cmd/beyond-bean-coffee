@@ -6,8 +6,6 @@ import heroImage from "@assets/image_1782228501318.png";
 import icedCoffeeImage from "@assets/image_1782229011562.png";
 import foodSpreadImage from "@assets/image_1782229046338.png";
 import mangoIceCreamImage from "@assets/image_1782228870413.png";
-import reviewImage from "@assets/image_1782228836112.png";
-import reviewImage2 from "@assets/download_1782230094442.png";
 
 // New assets
 import sonaliReviewImg from "@assets/image_1782233075020.png";
@@ -489,21 +487,11 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Review photo strips */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
-              className="rounded-2xl overflow-hidden">
-              <img src={reviewImage} alt="Customer review with food photos" className="w-full h-64 object-cover object-top" />
-            </motion.div>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1}
-              className="rounded-2xl overflow-hidden">
-              <img src={reviewImage2} alt="Customer review by Sakshi Joshi" className="w-full h-64 object-cover object-top" />
-            </motion.div>
-            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={2}
-              className="rounded-2xl overflow-hidden">
-              <img src={sonaliReviewImg} alt="Sonali Dmello review" className="w-full h-64 object-cover object-top" />
-            </motion.div>
-          </div>
+          {/* Review photo */}
+          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
+            className="rounded-2xl overflow-hidden">
+            <img src={sonaliReviewImg} alt="Sonali Dmello 5-star review" className="w-full max-h-72 object-cover object-top" />
+          </motion.div>
         </div>
       </section>
 
