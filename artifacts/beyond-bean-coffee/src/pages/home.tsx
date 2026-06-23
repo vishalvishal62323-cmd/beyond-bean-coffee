@@ -8,8 +8,8 @@ import foodSpreadImage from "@assets/image_1782229046338.png";
 import mangoIceCreamImage from "@assets/image_1782228870413.png";
 
 // New assets
-import sonaliReviewImg from "@assets/image_1782233075020.png";
-import menuSpecialsImg from "@assets/image_1782233509071.png";
+import sonaliReviewImg from "@assets/image_1782234578379.png";
+import menuSpecialsImg from "@assets/image_1782234600506.png";
 import menuPage1Img from "@assets/image_1782233558189.png";
 import menuPage2Img from "@assets/image_1782233630334.png";
 import interiorBoothImg from "@assets/image_1782233673722.png";
@@ -490,7 +490,7 @@ export default function Home() {
           {/* Review photo */}
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}
             className="rounded-2xl overflow-hidden">
-            <img src={sonaliReviewImg} alt="Sonali Dmello 5-star review" className="w-full max-h-72 object-cover object-top" />
+            <img src={sonaliReviewImg} alt="Sonali Dmello 5-star review" className="w-full object-contain bg-white p-4 rounded-2xl" />
           </motion.div>
         </div>
       </section>
