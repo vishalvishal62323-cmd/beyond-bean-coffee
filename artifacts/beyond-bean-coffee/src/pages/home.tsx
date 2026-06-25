@@ -17,8 +17,8 @@ import interiorBoothImg from "@assets/image_1782379895373.png";
 import interiorArchImg from "@assets/image_1782233700018.png";
 import exteriorImg from "@assets/image_1782233717286.png";
 import counterBarImg from "@assets/image_1782379832753.png";
-import gallerySlot4Img from "@assets/image_1782380476707.png";
-import gallerySlot5Img from "@assets/image_1782380669909.png";
+import gallerySlot4Img from "@assets/image_1782381018600.png";
+import gallerySlot5Img from "@assets/image_1782381100439.png";
 import burgerImg from "@assets/image_1782233798290.png";
 import pizzaImg from "@assets/image_1782233810248.png";
 
