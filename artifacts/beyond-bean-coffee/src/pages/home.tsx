@@ -9,7 +9,8 @@ import mangoIceCreamImage from "@assets/image_1782228870413.png";
 
 // New assets
 import sonaliReviewImg from "@assets/image_1782234764268.png";
-import menuSpecialsImg from "@assets/image_1782234973468.png";
+import menuSpecialsImg from "@assets/image_1782378350573.png";
+import brownieImg from "@assets/image_1782378955284.png";
 import menuPage1Img from "@assets/image_1782377765309.png";
 import menuPage2Img from "@assets/image_1782377623819.png";
 import interiorBoothImg from "@assets/image_1782233673722.png";
@@ -286,13 +287,12 @@ export default function Home() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="rounded-2xl overflow-hidden mb-12"
+            className="rounded-2xl mb-12 bg-white"
           >
             <img
               src={menuTabs[activeMenuTab].img}
               alt={`${menuTabs[activeMenuTab].label} menu`}
-              className="w-full object-contain max-h-[600px] bg-white"
-              style={{ objectPosition: 'top' }}
+              className="w-full h-auto"
             />
           </motion.div>
 
@@ -340,7 +340,7 @@ export default function Home() {
             {[
               { img: burgerImg, label: 'Lamb Burger' },
               { img: pizzaImg, label: 'Paneer Pizza' },
-              { img: foodSpreadImage, label: 'The Spread' },
+              { img: brownieImg, label: 'Espresso Brownie' },
               { img: mangoIceCreamImage, label: 'Mango Soft Serve' },
             ].map(({ img, label }, i) => (
               <motion.div
