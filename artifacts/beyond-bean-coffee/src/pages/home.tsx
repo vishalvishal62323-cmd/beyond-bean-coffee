@@ -26,32 +26,58 @@ const NAV_LINKS = ['Story', 'Menu', 'Atmosphere', 'Reviews', 'Visit'];
 
 const REVIEWS = [
   {
-    text: "Except place for ice cream lovers. They make fresh ice creams in front of you. Reasonable prices, calm ambience, cheerful staff... owner Beyon is kind and welcoming... must try the coffee from his own coffee plantation.",
     author: "Shrikant Patil",
     subtitle: "11 reviews in Bengaluru",
     rating: 5,
-    detail: "Food: 5 · Service: 5 · Atmosphere: 5",
+    timeAgo: "2 months ago",
+    meta: "Dinner  ·  ₹800–1,000",
+    text: "Except place for ice cream lovers. They make fresh ice creams in front of you. Reasonable prices, calm ambience, cheerful staff... owner Beyon is kind and welcoming... must try the coffee from his own coffee plantation.",
+    details: [
+      { label: "Food", value: "5" },
+      { label: "Service", value: "5" },
+      { label: "Atmosphere", value: "5" },
+      { label: "Noise level", value: "Quiet, easy to talk" },
+      { label: "Group size", value: "3–4 people and Suitable for all group sizes" },
+    ],
+    initial: "S",
+    color: "#5BA89A",
   },
   {
-    text: "One of the best place to be, I have not tried other thing except Ice Cream and Coffee and they are best. Definitely Worth Giving it a try. I liked the Mixed Berry and the Cappuccino.",
     author: "Rehan",
     subtitle: "44 reviews in Bengaluru",
     rating: 5,
-    detail: "Food: 5 · Service: 5 · Atmosphere: 5",
+    timeAgo: "a month ago",
+    meta: "Dine in  ·  Other  ·  ₹400–600",
+    text: "One of the best place to be, I have not tried other thing except Ice Cream and Coffee and they are best. Definitely Worth Giving it a try. I liked the Mixed Berry and the Cappuccino.",
+    details: [
+      { label: "Food", value: "5" },
+      { label: "Service", value: "5" },
+      { label: "Atmosphere", value: "5" },
+      { label: "Reservation", value: "Walk-ins only" },
+      { label: "Recommendation for vegetarians", value: "Highly recommend" },
+      { label: "Dietary restrictions", value: "They also do the Almond Milk" },
+      { label: "Parking space", value: "Plenty of parking" },
+      { label: "Wheelchair accessibility", value: "No Wheel Chair Accessibility" },
+    ],
+    initial: "R",
+    color: "#C47B4E",
   },
   {
-    text: "I had pineapple fruit ice cream (₹195). This is real fruit ice cream and you get the pineapple pulp flavour really well. They prepare by putting fruit pulp in the ice cream churner right in front of us. The taste and quality of ice cream was very good. The service was good. The waiters were responsive. The ambience was good as well. Overall a very satisfactory experience! Definitely worth a visit!",
     author: "Akash P",
     subtitle: "7 coffee shop reviews",
     rating: 4,
-    detail: "Food: 4 · Service: 4 · Atmosphere: 4",
-  },
-  {
-    text: "Freshly churned Mango ice cream was sooo delicious that I'll definitely keep coming back for more. The Beyond Nachos was also good. The ambiance of the place was warm and inviting, it's a great spot to relax and enjoy the treat. Highly recommend this place to anyone looking for quality desserts!",
-    author: "Sonali Dmello",
-    subtitle: "Local Guide · 32 reviews · 45 photos",
-    rating: 5,
-    detail: "Food: 5 · Service: 5 · Atmosphere: 5",
+    timeAgo: "2 months ago",
+    meta: "Other  ·  ₹200–400",
+    text: "I had pineapple fruit ice cream (₹195). This is real fruit ice cream and you get the pineapple pulp flavour really well. They prepare by putting fruit pulp in the ice cream churner right in front of us. The cost is a bit high, but the quantity of ice cream is really plenty. The taste and quality of ice cream was very good as well. The service was good. Since it's a small place it might take some time to get the order. The waiters were responsive and good. The ambience was good as well. Overall a very satisfactory experience! Definitely worth a visit!",
+    details: [
+      { label: "Food", value: "4" },
+      { label: "Service", value: "4" },
+      { label: "Atmosphere", value: "4" },
+      { label: "Noise level", value: "Quiet, easy to talk" },
+      { label: "Group size", value: "Suitable for all group sizes" },
+    ],
+    initial: "A",
+    color: "#4A7C59",
   },
 ];
 
@@ -471,7 +497,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
             {REVIEWS.map((r, i) => (
               <motion.div
                 key={i}
@@ -480,20 +506,36 @@ export default function Home() {
                 whileInView="show"
                 viewport={{ once: true }}
                 custom={i * 0.12}
-                className="bg-white rounded-2xl p-7 shadow-sm flex flex-col"
+                className="bg-white rounded-2xl p-6 shadow-sm flex flex-col"
               >
-                <StarRating count={r.rating} />
-                <blockquote className="mt-4 font-serif text-base text-[#1C1712] leading-relaxed flex-1">
-                  "{r.text}"
-                </blockquote>
-                {'detail' in r && r.detail && (
-                  <p className="mt-3 text-xs text-[#5BA89A]">{r.detail}</p>
-                )}
-                <div className="mt-4">
-                  <p className="text-xs font-semibold text-[#1C1712] tracking-wide">{r.author}</p>
-                  {'subtitle' in r && r.subtitle && (
-                    <p className="text-xs text-[#9E8E7E] mt-0.5">{r.subtitle}</p>
-                  )}
+                {/* Header */}
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0"
+                    style={{ backgroundColor: r.color }}>
+                    {r.initial}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-[#1C1712] text-sm leading-tight">{r.author}</p>
+                    <p className="text-xs text-[#9E8E7E]">{r.subtitle}</p>
+                  </div>
+                </div>
+                {/* Stars + time */}
+                <div className="flex items-center gap-2 mb-1">
+                  <StarRating count={r.rating} />
+                  <span className="text-xs text-[#9E8E7E]">{r.timeAgo}</span>
+                </div>
+                {/* Meta (meal type / price) */}
+                <p className="text-xs text-[#9E8E7E] mb-3">{r.meta}</p>
+                {/* Review text */}
+                <p className="text-sm text-[#1C1712] leading-relaxed flex-1 mb-4">{r.text}</p>
+                {/* Detail box */}
+                <div className="bg-[#F5F3EF] rounded-xl p-4 space-y-2">
+                  {r.details.map((d) => (
+                    <div key={d.label} className="flex gap-1 text-xs text-[#1C1712]">
+                      <span className="font-semibold shrink-0">{d.label}:</span>
+                      <span className="text-[#6B5E4E]">{d.value}</span>
+                    </div>
+                  ))}
                 </div>
               </motion.div>
             ))}
