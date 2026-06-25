@@ -17,6 +17,8 @@ import interiorBoothImg from "@assets/image_1782379895373.png";
 import interiorArchImg from "@assets/image_1782233700018.png";
 import exteriorImg from "@assets/image_1782233717286.png";
 import counterBarImg from "@assets/image_1782379832753.png";
+import gallerySlot4Img from "@assets/image_1782380476707.png";
+import gallerySlot5Img from "@assets/image_1782380669909.png";
 import burgerImg from "@assets/image_1782233798290.png";
 import pizzaImg from "@assets/image_1782233810248.png";
 
@@ -416,11 +418,11 @@ export default function Home() {
             </motion.div>
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={0.2}
               className="col-span-12 md:col-span-4 h-80 rounded-2xl overflow-hidden group">
-              <img src={exteriorImg} alt="Beyond Bean Coffee storefront" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+              <img src={gallerySlot4Img} alt="Beyond Bean Coffee arch entrance" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </motion.div>
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={0.3}
               className="col-span-12 md:col-span-4 h-80 rounded-2xl overflow-hidden group">
-              <img src={mangoIceCreamImage} alt="Mango soft serve and nachos" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img src={gallerySlot5Img} alt="Beyond Bean Coffee interior through glass" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </motion.div>
           </div>
 
