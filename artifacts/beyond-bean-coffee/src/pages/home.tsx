@@ -531,9 +531,9 @@ export default function Home() {
                 {/* Detail box */}
                 <div className="bg-[#F5F3EF] rounded-xl p-4 space-y-2">
                   {r.details.map((d) => (
-                    <div key={d.label} className="flex gap-1 text-xs text-[#1C1712]">
-                      <span className="font-semibold shrink-0">{d.label}:</span>
-                      <span className="text-[#6B5E4E]">{d.value}</span>
+                    <div key={d.label} className="text-xs">
+                      <span className="font-semibold text-[#1C1712]">{d.label}: </span>
+                      <span className="text-[#1C1712]">{d.value}</span>
                     </div>
                   ))}
                 </div>
