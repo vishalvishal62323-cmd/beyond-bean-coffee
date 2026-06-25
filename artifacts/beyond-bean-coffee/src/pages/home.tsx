@@ -13,10 +13,10 @@ import menuSpecialsImg from "@assets/image_1782378350573.png";
 import brownieImg from "@assets/image_1782378955284.png";
 import menuPage1Img from "@assets/image_1782377765309.png";
 import menuPage2Img from "@assets/image_1782377623819.png";
-import interiorBoothImg from "@assets/image_1782233673722.png";
+import interiorBoothImg from "@assets/image_1782379895373.png";
 import interiorArchImg from "@assets/image_1782233700018.png";
-import exteriorImg from "@assets/image_1782233717286.png";
-import counterBarImg from "@assets/image_1782233748894.png";
+import exteriorImg from "@assets/image_1782379209638.png";
+import counterBarImg from "@assets/image_1782379832753.png";
 import burgerImg from "@assets/image_1782233798290.png";
 import pizzaImg from "@assets/image_1782233810248.png";
 
